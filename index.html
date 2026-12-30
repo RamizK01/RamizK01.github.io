@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ramiz Khan</title>
+<meta name="claude:search" content="Personal website of Ramiz Khan, a research scientist in oncology real-world evidence. Visitors play a short guessing game with simulated survival curves, then read work history, side projects and ways of working. Pink and deep violet, taken from tissue stains. A portfolio and resume page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ramiz Khan is a research scientist who works out whether a difference in cancer outcomes is real, or just a trick of the data.">
+<meta property="og:title" content="Ramiz Khan">
+<meta property="og:description" content="I work out whether a difference in patient outcomes is real.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ramizk01.github.io/">
+<meta property="og:image" content="https://ramizk01.github.io/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7a8c4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="band top">
+  <a class="name" href="#main">Ramiz Khan</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#approach">Approach</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="band hero">
+  <div class="intro">
+    <h1>I work out whether the difference is real</h1>
+    <p class="lead">I’m Ramiz, a research scientist at Flatiron Health. I study how cancer patients do outside clinical trials, where nobody was randomized and the obvious answer is often wrong.</p>
+    <p>Try it yourself. The chart compares patients who got a drug with patients who didn’t. Look closely before you answer.</p>
+  </div>
+
+  <div class="game" aria-label="Guessing game: is the drug working?">
+    <div class="plot">
+      <svg id="chart" role="img" aria-labelledby="chartText"></svg>
+    </div>
+    <p id="chartText" class="sr"></p>
+
+    <div class="mix">
+      <p id="mixTitle">Who was in each group?</p>
+      <div class="mixrow"><span>Drug</span><div class="bar"><i id="mixT"></i></div><b id="mixTn"></b></div>
+      <div class="mixrow"><span>No drug</span><div class="bar"><i id="mixC"></i></div><b id="mixCn"></b></div>
+    </div>
+
+    <div class="play">
+      <div id="ask" class="buttons ask">
+        <p>Did the drug help?</p>
+        <button id="yes" type="button">The drug helps</button>
+        <button id="no" type="button">It’s a mirage</button>
+      </div>
+      <div id="answer" hidden>
+        <p id="verdict" role="status"></p>
+        <div class="buttons">
+          <button id="next" type="button">Give me another</button>
+          <button id="flip" type="button" class="quiet">Show the raw data</button>
+        </div>
+      </div>
+      <p id="score" class="small">Simulated patients, real method: inverse probability weighting.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band skills" aria-label="What I do">
+  <article>
+    <h2>Fair comparisons</h2>
+    <p>I build comparison groups for cancer treatments from health records, including external control arms that support clinical trials. Then I try to break the result before anyone else does.</p>
+    <p class="tools">Survival analysis, propensity scores, IPTW and IPCW, target trial emulation, sensitivity analysis</p>
+  </article>
+  <article>
+    <h2>Answers from messy records</h2>
+    <p>A progression date in a chart is a judgment someone made from a radiology report. I turn records like that into endpoints a study can stand on.</p>
+    <p class="tools">R, SAS, SQL, Python, Databricks, Snowflake, OMOP, CDISC</p>
+  </article>
+  <article>
+    <h2>Tools people actually use</h2>
+    <p>I build Claude Code skills and plugins that my team uses for writing, reviewing and documenting code, plus internal R packages and Shiny dashboards.</p>
+    <p class="tools">Agentic workflows, prompt engineering, R packages, Shiny, Git, AWS, GCP</p>
+  </article>
+</section>
+
+<section class="band work" id="work">
+  <div class="head">
+    <h2>My career, as a swimmer plot</h2>
+    <p>Oncologists use these to show how long each patient stayed on treatment. Each lane is a job, and the arrow means it’s still going.</p>
+  </div>
+  <div class="years" aria-hidden="true"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+
+  <article class="lane" style="--s:83.33%;--w:16.67%">
+    <div class="swim now" aria-hidden="true"></div>
+    <div><h3>Flatiron Health</h3><p>Research Scientist, Statistical Programming<br>March 2026 to now, Durham, NC</p></div>
+    <ul>
+      <li>Lead external control arm studies that support clinical trials, from cohort design to study documentation</li>
+      <li>Weight and model real-world outcomes in colorectal and lung cancer</li>
+      <li>Reconcile patient data from three countries that each record care differently</li>
+      <li>Build Claude Code skills and plugins used across the team</li>
+    </ul>
+  </article>
+
+  <article class="lane" style="--s:73.33%;--w:10%">
+    <div class="swim" aria-hidden="true"></div>
+    <div><h3>AstraZeneca</h3><p>Statistical Programmer<br>September 2025 to March 2026, Toronto</p></div>
+    <ul>
+      <li>Built and validated analyses for Phase III oncology trials in SAS and R, under full regulatory traceability</li>
+      <li>Contributed to global standards, including the move to open-source R tools (pharmaverse)</li>
+    </ul>
+  </article>
+
+  <article class="lane" style="--s:46.67%;--w:26.67%">
+    <div class="swim" aria-hidden="true"></div>
+    <div><h3>Recursion</h3><p>Data Science Intern, then Statistician<br>May 2024 to August 2025, Salt Lake City and remote</p></div>
+    <ul>
+      <li>Modeled about 25 RNA-sequencing experiments to flag safety signals before drugs reached patients</li>
+      <li>Traced unstable results to batch effects, and made the case for fixing the experiments instead of adding model complexity</li>
+      <li>Shipped enrollment dashboards that replaced manual status reports</li>
+    </ul>
+  </article>
+
+  <article class="lane" style="--s:33.33%;--w:33.33%">
+    <div class="swim teach" aria-hidden="true"></div>
+    <div><h3>University of Toronto</h3><p>Teaching Assistant and Course Developer<br>September 2023 to April 2025, Toronto</p></div>
+    <ul>
+      <li>Taught biostatistics, R and Python to students with no quantitative background</li>
+      <li>Developed 15+ lectures for the graduate AI in Medicine course</li>
+      <li>Won approval for a new graduate course on startups in the medical sciences</li>
+    </ul>
+  </article>
+
+  <article class="lane" style="--s:3.33%;--w:23.33%">
+    <div class="swim teach" aria-hidden="true"></div>
+    <div><h3>McMaster University</h3><p>Research Assistant, Computational Genomics<br>March 2022 to April 2023, Hamilton</p></div>
+    <ul>
+      <li>Compared the genomes of more than 400 bacteria and archaea to help propose a shared classification</li>
+    </ul>
+  </article>
+
+  <div class="degrees">
+    <p><b>Master of Biotechnology</b>University of Toronto, 2025. Specialized in data science.</p>
+    <p><b>Bachelor of Health Sciences</b>McMaster University, 2023. Biomedical science and drug discovery.</p>
+  </div>
+</section>
+
+<section class="band projects" id="projects">
+  <h2>Side projects</h2>
+  <div class="grid">
+    <a class="card wide" href="https://github.com/RamizK01/ClinDash">
+      <svg id="trials" viewBox="0 0 640 200" preserveAspectRatio="xMinYMid meet" aria-hidden="true"></svg>
+      <h3>ClinDash</h3>
+      <p>Search ClinicalTrials.gov by condition and see the trials in one dashboard. Next up is predicting how long a trial will take to enroll.</p>
+      <span>Python, Dash. See the code</span>
+    </a>
+    <a class="card" href="https://github.com/RamizK01/Predicting-Diabetes-with-BRFSS">
+      <div class="auc" aria-hidden="true">
+        <div style="--h:79%"><b>0.79</b>Gradient boosting</div>
+        <div style="--h:73%"><b>0.73</b>Random forest</div>
+      </div>
+      <h3>Can a phone survey spot diabetes?</h3>
+      <p>Two models trained on a CDC health survey. Gradient boosting won, with an AUC of 0.79 against 0.73.</p>
+      <span>Python, XGBoost. See the notebook</span>
+    </a>
+    <a class="card" href="https://github.com/RamizK01/COVID-19-Interactive-Map">
+      <svg id="globe" viewBox="0 0 320 220" aria-hidden="true"></svg>
+      <h3>COVID&#8209;19, country by country</h3>
+      <p>A clickable world map of prevalence, fatality and mortality, joining WHO case counts with World Bank population data.</p>
+      <span>R, Shiny, Leaflet. See the code</span>
+    </a>
+  </div>
+</section>
+
+<section class="band approach" id="approach">
+  <h2>How I think</h2>
+  <ol>
+    <li><h3>What else could cause this?</h3><p>I ask that before I believe any result. In health data, treatment is never random and records are never complete.</p></li>
+    <li><h3>Say it in week one</h3><p>If the data can’t carry the claim, the time to say so is before the analysis, not in the final report.</p></li>
+    <li><h3>Fix the source</h3><p>When a model misbehaves, a cleaner experiment usually beats a cleverer model.</p></li>
+    <li><h3>Explain it to anyone</h3><p>A finding only matters if the person making the decision understands it. Two years of teaching statistics to beginners drilled that in.</p></li>
+  </ol>
+</section>
+
+<section class="band contact" id="contact">
+  <h2>Have a result you’re not sure about?</h2>
+  <p>I like talking about evidence, oncology data and useful AI tools.</p>
+  <div class="links">
+    <a href="https://www.linkedin.com/in/rwkhan01/">Message me on LinkedIn</a>
+    <a class="ghost" href="https://github.com/RamizK01">See my code on GitHub</a>
+  </div>
+</section>
+</main>
+
+<footer class="band"><p>Ramiz Khan, Durham, North Carolina</p><p>The pink and violet are H&amp;E, the stain pathologists use to look at tissue.</p></footer>
+<script src="main.js"></script>
+</body>
+</html>
