@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ramiz Khan</title>
-<meta name="claude:search" content="Personal website of Ramiz Khan, a research scientist in oncology real-world evidence. Visitors play a short guessing game with simulated survival curves, then read work history, side projects and ways of working. Pink and deep violet, taken from tissue stains. A portfolio and resume page.">
+<meta name="claude:search" content="Personal website of Ramiz Khan, a research scientist in oncology real-world evidence. Visitors play a short guessing game with simulated survival curves, then read work history, projects and a published article. Aqua, mint and deep blue-green. A portfolio and resume page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Ramiz Khan is a research scientist who works out whether a difference in cancer outcomes is real, or just a trick of the data.">
 <meta property="og:title" content="Ramiz Khan">
@@ -12,9 +12,9 @@
 <meta property="og:url" content="https://ramizk01.github.io/">
 <meta property="og:image" content="https://ramizk01.github.io/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f7a8c4">
+<meta name="theme-color" content="#8fe3dc">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -25,7 +25,7 @@
   <nav aria-label="Main">
     <a href="#work">Work</a>
     <a href="#projects">Projects</a>
-    <a href="#approach">Approach</a>
+    <a href="#articles">Articles</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -149,10 +149,24 @@
 </section>
 
 <section class="band projects" id="projects">
-  <h2>Side projects</h2>
+  <h2>Projects</h2>
+  <article class="evolved">
+    <div>
+      <h3>Evolved Technology</h3>
+      <p>I’m a co-founder, and I direct the regional hackathons. We’re a volunteer-run nonprofit that gets computing power and AI models to scientists and engineers building in biology and health.</p>
+      <p>I’ve run several of our hackathons. This season’s stops included Toronto, with The Human Puzzle, and Boston Tech Week, with C10 Labs at Bayer Co.Lab.</p>
+      <a href="https://www.evolvedtechnology.org/">Visit Evolved Technology</a>
+    </div>
+    <dl>
+      <div><dt>Teams supported</dt><dd>67</dd></div>
+      <div><dt>In compute, credits and funding given out</dt><dd>$502K+</dd></div>
+      <div><dt>Attendees in Toronto</dt><dd>100+</dd></div>
+      <div><dt>Attendees in Boston</dt><dd>114</dd></div>
+    </dl>
+  </article>
   <div class="grid">
-    <a class="card wide" href="https://github.com/RamizK01/ClinDash">
-      <svg id="trials" viewBox="0 0 640 200" preserveAspectRatio="xMinYMid meet" aria-hidden="true"></svg>
+    <a class="card first" href="https://github.com/RamizK01/ClinDash">
+      <svg id="trials" viewBox="0 0 640 200" aria-hidden="true"></svg>
       <h3>ClinDash</h3>
       <p>Search ClinicalTrials.gov by condition and see the trials in one dashboard. Next up is predicting how long a trial will take to enroll.</p>
       <span>Python, Dash. See the code</span>
@@ -175,14 +189,16 @@
   </div>
 </section>
 
-<section class="band approach" id="approach">
-  <h2>How I think</h2>
-  <ol>
-    <li><h3>What else could cause this?</h3><p>I ask that before I believe any result. In health data, treatment is never random and records are never complete.</p></li>
-    <li><h3>Say it in week one</h3><p>If the data can’t carry the claim, the time to say so is before the analysis, not in the final report.</p></li>
-    <li><h3>Fix the source</h3><p>When a model misbehaves, a cleaner experiment usually beats a cleverer model.</p></li>
-    <li><h3>Explain it to anyone</h3><p>A finding only matters if the person making the decision understands it. Two years of teaching statistics to beginners drilled that in.</p></li>
-  </ol>
+<section class="band articles" id="articles">
+  <h2>Articles</h2>
+  <a class="article" href="https://www.utm.utoronto.ca/imi/media/4532/download?inline">
+    <h3>AI-driven Drug Discovery – Failing faster and Discovering sooner</h3>
+    <div>
+      <p>Drug discovery keeps getting slower and more expensive. I look at how companies pairing AI with biology could reverse that, by ruling out weak candidates early and finding good ones sooner.</p>
+      <p class="tools">IMI Review by Students, Volume 5, University of Toronto. Starts on page 22.</p>
+      <span>Read the article (PDF)</span>
+    </div>
+  </a>
 </section>
 
 <section class="band contact" id="contact">
@@ -195,7 +211,7 @@
 </section>
 </main>
 
-<footer class="band"><p>Ramiz Khan, Durham, North Carolina</p><p>The pink and violet are H&amp;E, the stain pathologists use to look at tissue.</p></footer>
+<footer class="band"><p>Ramiz Khan, Durham, North Carolina</p></footer>
 <script src="main.js"></script>
 </body>
 </html>

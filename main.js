@@ -52,15 +52,15 @@ function draw() {
   let yd = y(d.curve[MONTHS]), yn = y(n.curve[MONTHS]);
   const gap = 20 - Math.abs(yd - yn);
   if (gap > 0) { const s = yd <= yn ? -1 : 1; yd += s * gap / 2; yn -= s * gap / 2; }
-  const grid = [0, .5, 1].map(v => `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="#5a459f"/><text class="axis" x="${L - 8}" y="${y(v) + 5}" text-anchor="end">${v * 100}%</text>`).join('');
+  const grid = [0, .5, 1].map(v => `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="#2a6675"/><text class="axis" x="${L - 8}" y="${y(v) + 5}" text-anchor="end">${v * 100}%</text>`).join('');
   const ticks = [0, 12, 24, 36].map(m => `<text class="axis" x="${x(m)}" y="${H - 6}" text-anchor="${m ? 'middle' : 'start'}">${m === 36 && W > 420 ? '36 months' : m}</text>`).join('');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = grid + ticks +
-    `<path d="${step(d.curve)}${back(n.curve)}Z" fill="#f7a8c4" opacity=".28"/>` +
-    `<path d="${step(n.curve)}" fill="none" stroke="#f7a8c4" stroke-width="4"/>` +
-    `<path d="${step(d.curve)}" fill="none" stroke="#dcf24a" stroke-width="4"/>` +
-    `<text x="${R + 10}" y="${yd + 5}" style="fill:#dcf24a">Drug</text>` +
-    `<text x="${R + 10}" y="${yn + 5}" style="fill:#f7a8c4">No drug</text>` +
+    `<path d="${step(d.curve)}${back(n.curve)}Z" fill="#7fc4ff" opacity=".28"/>` +
+    `<path d="${step(n.curve)}" fill="none" stroke="#7fc4ff" stroke-width="4"/>` +
+    `<path d="${step(d.curve)}" fill="none" stroke="#6ff0bd" stroke-width="4"/>` +
+    `<text x="${R + 10}" y="${yd + 5}" style="fill:#6ff0bd">Drug</text>` +
+    `<text x="${R + 10}" y="${yn + 5}" style="fill:#7fc4ff">No drug</text>` +
     `<text class="axis" x="${L + 8}" y="${B - 10}">Patients still alive</text>`;
   $('mixT').style.width = pct(d.fit); $('mixTn').textContent = pct(d.fit) + ' fitter';
   $('mixC').style.width = pct(n.fit); $('mixCn').textContent = pct(n.fit) + ' fitter';
@@ -126,14 +126,14 @@ resized.observe($('chart'));
 /* ---------- Project pictures ---------- */
 const lanes = [[20,210],[90,330],[60,150],[190,400],[250,250],[140,470]];
 $('trials').innerHTML = lanes.map(([s, w], i) =>
-  `<rect x="${s}" y="${12 + i * 30}" width="${w}" height="20" rx="4" fill="${['#2b1a5e', '#6a4bc4', '#f7a8c4'][i % 3]}"/>` +
-  `<circle cx="${s + w}" cy="${22 + i * 30}" r="10" fill="#fff" stroke="#2b1a5e" stroke-width="3"/>`).join('');
+  `<rect x="${s}" y="${12 + i * 30}" width="${w}" height="20" rx="4" fill="${['#06343f', '#1377a6', '#7fc4ff'][i % 3]}"/>` +
+  `<circle cx="${s + w}" cy="${22 + i * 30}" r="10" fill="#fff" stroke="#06343f" stroke-width="3"/>`).join('');
 
 let dots = '';
 for (let la = -75; la <= 75; la += 15) for (let lo = -80; lo <= 80; lo += 16) {
   const a = la * Math.PI / 180, o = lo * Math.PI / 180;
   const r = 2 + 6 * Math.abs(Math.sin(la * 1.7 + lo * .9)) * Math.cos(o) * Math.cos(a);
-  dots += `<circle cx="${(160 + 100 * Math.cos(a) * Math.sin(o)).toFixed(1)}" cy="${(110 - 100 * Math.sin(a)).toFixed(1)}" r="${r.toFixed(1)}" fill="${r > 5 ? '#dcf24a' : '#f7a8c4'}"/>`;
+  dots += `<circle cx="${(160 + 100 * Math.cos(a) * Math.sin(o)).toFixed(1)}" cy="${(110 - 100 * Math.sin(a)).toFixed(1)}" r="${r.toFixed(1)}" fill="${r > 5 ? '#6ff0bd' : '#7fc4ff'}"/>`;
 }
-$('globe').innerHTML = `<circle cx="160" cy="110" r="108" fill="#2b1a5e"/>${dots}`;
+$('globe').innerHTML = `<circle cx="160" cy="110" r="108" fill="#06343f"/>${dots}`;
 }
